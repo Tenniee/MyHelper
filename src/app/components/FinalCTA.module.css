@@ -1,20 +1,20 @@
 .section {
   width: 100%;
-  background: #ffffff;
+  background: linear-gradient(135deg, #0c1324, #10182b, #151e36);
   padding: 96px 0;
   overflow-x: hidden;
 }
- 
+
 .inner {
   max-width: 1440px;
   margin: 0 auto;
   padding: 0 clamp(20px, 6vw, 120px);
 }
- 
+
 /* ---------------------------------------------------------- */
 /*  Top: heading + right text                                   */
 /* ---------------------------------------------------------- */
- 
+
 .topRow {
   display: flex;
   align-items: flex-start;
@@ -23,13 +23,13 @@
   margin-bottom: 72px;
   flex-wrap: wrap;
 }
- 
+
 .headingRow {
   display: flex;
   align-items: flex-start;
   gap: 20px;
 }
- 
+
 .heading {
   margin: 0;
   display: flex;
@@ -39,40 +39,42 @@
   font-size: clamp(34px, 4.8vw, 56px);
   line-height: 1.08;
   letter-spacing: -1.4px;
-  color: #111827;
+  color: #ffffff;
 }
- 
+
 .headingLine {
   display: flex;
   flex-wrap: wrap;
   gap: 0.28em;
 }
- 
+
 .word {
   display: inline-block;
 }
- 
-.brandWord {
+
+/* Lines 2 and 3 ("Your Support?" / "MyHelpr is here!") render fully in
+   the brand orange, rather than only the "MyHelpr" word. */
+.accentLine .word {
   color: #ff6b00;
 }
- 
+
 .iconStack {
   display: flex;
   flex-direction: column;
   gap: 12px;
   margin-top: 6px;
 }
- 
+
 .iconCircle {
   width: 40px;
   height: 40px;
   border-radius: 9999px;
-  background: #f3f4f6;
+  background: rgba(255, 255, 255, 0.08);
   display: flex;
   align-items: center;
   justify-content: center;
 }
- 
+
 .rightCol {
   max-width: 340px;
   display: flex;
@@ -81,14 +83,14 @@
   gap: 24px;
   padding-top: 8px;
 }
- 
+
 .rightText {
   margin: 0;
-  color: #4b5563;
+  color: #cbd5e1;
   font-size: 17px;
   line-height: 1.6;
 }
- 
+
 .ctaButton {
   display: inline-flex;
   align-items: center;
@@ -104,11 +106,11 @@
   box-shadow: 0px 8px 20px 0px #ff6b0040;
   transition: box-shadow 0.2s ease;
 }
- 
+
 .ctaButton:hover {
   box-shadow: 0px 12px 26px 0px #ff6b0055;
 }
- 
+
 .ctaIcon {
   width: 26px;
   height: 26px;
@@ -119,11 +121,11 @@
   align-items: center;
   justify-content: center;
 }
- 
+
 /* ---------------------------------------------------------- */
 /*  Gallery                                                       */
 /* ---------------------------------------------------------- */
- 
+
 .gallery {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -131,24 +133,24 @@
   gap: 20px;
   height: 340px;
 }
- 
+
 .galleryImage {
   border-radius: 24px;
   width: 100%;
   height: 100%;
 }
- 
+
 .stackCell {
   display: flex;
   flex-direction: column;
   gap: 10px;
   min-height: 0;
 }
- 
+
 .stackCell .galleryImage {
   min-height: 0;
 }
- 
+
 .badgeCard {
   align-self: flex-start;
   display: inline-flex;
@@ -162,7 +164,7 @@
   width: max-content;
   flex-shrink: 0;
 }
- 
+
 .badgeIcon {
   width: 26px;
   height: 26px;
@@ -173,18 +175,18 @@
   align-items: center;
   justify-content: center;
 }
- 
+
 .badgeText {
   color: #111827;
   font-weight: 600;
   font-size: 14px;
   white-space: nowrap;
 }
- 
+
 /* ---------------------------------------------------------- */
 /*  Responsive                                                    */
 /* ---------------------------------------------------------- */
- 
+
 @media (max-width: 1024px) {
   .topRow {
     flex-direction: column;
@@ -197,7 +199,7 @@
     display: none;
   }
 }
- 
+
 @media (max-width: 560px) {
   .section {
     padding: 64px 0;
@@ -224,4 +226,3 @@
     padding: 14px 20px;
   }
 }
- 

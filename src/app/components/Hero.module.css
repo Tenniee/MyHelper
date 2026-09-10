@@ -3,10 +3,39 @@
   width: 100%;
   min-height: 100vh;
   overflow: hidden;
-  background: #ffffff;
+  background: linear-gradient(180deg, #0c1324 0%, #10182b 50%, #151e36 100%);
 }
- 
+
+/* Decorative blurred blobs, sat behind all hero content */
+.heroBlob {
+  position: absolute;
+  border-radius: 9999px;
+  background: #ea580c26;
+  opacity: 0.15;
+  filter: blur(73px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.heroBlobOne {
+  width: 560px;
+  height: 560px;
+  top: 50%;
+  left: 35%;
+  transform: translate(-50%, -50%);
+}
+
+.heroBlobTwo {
+  width: 560px;
+  height: 560px;
+  top: calc(50% + 220px);
+  left: calc(35% + 320px);
+  transform: translate(-50%, -50%);
+}
+
 .inner {
+  position: relative;
+  z-index: 1;
   max-width: 1440px;
   margin: 0 auto;
   padding: 0 120px;
@@ -15,11 +44,11 @@
   align-items: center;
   gap: 48px;
 }
- 
+
 /* ---------------------------------------------------------- */
 /*  Text column                                                */
 /* ---------------------------------------------------------- */
- 
+
 .textCol {
   display: flex;
   flex-direction: column;
@@ -29,7 +58,7 @@
   flex-shrink: 0;
   margin-top: 56px;
 }
- 
+
 .heading {
   margin: 0;
   display: flex;
@@ -40,28 +69,28 @@
   line-height: 1.08;
   letter-spacing: -0.02em;
 }
- 
+
 .headingLine {
   display: inline-block;
-  color: #111827;
+  color: #f8fafc;
 }
- 
+
 .headingLineMuted {
-  color: #9ca3af;
+  color: #94a3b8;
 }
- 
+
 .subtext {
   margin: 0;
   max-width: 480px;
-  color: #6b7280;
+  color: #cbd5e1;
   font-size: 17px;
   line-height: 1.6;
 }
- 
+
 /* ---------------------------------------------------------- */
 /*  Buttons                                                     */
 /* ---------------------------------------------------------- */
- 
+
 .buttonsRow {
   display: flex;
   align-items: center;
@@ -69,7 +98,7 @@
   padding: 16px 0 40px 0;
   flex-wrap: wrap;
 }
- 
+
 .ctaButton {
   display: flex;
   align-items: center;
@@ -85,12 +114,12 @@
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
- 
+
 .ctaButton:hover {
   transform: translateY(-2px) scale(1.02);
   box-shadow: 0px 12px 26px 0px #ff6b0055;
 }
- 
+
 .ctaIcon {
   width: 20px;
   height: 20px;
@@ -101,13 +130,13 @@
   align-items: center;
   justify-content: center;
 }
- 
+
 .ctaLabel {
   color: #ffffff;
   font-weight: 700;
   font-size: 13.5px;
 }
- 
+
 .secondaryButton {
   display: flex;
   align-items: center;
@@ -116,72 +145,80 @@
   height: 36px;
   padding: 8px 30px;
   border-radius: 9999px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: #ffffff14;
+  border: 1px solid #ffffff22;
   overflow: hidden;
   white-space: nowrap;
   cursor: pointer;
   transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
- 
+
 .secondaryButton:hover {
   transform: translateY(-2px);
-  border-color: #d1d5db;
-  background: #f9fafb;
+  border-color: #ffffff3d;
+  background: #ffffff20;
 }
- 
+
 .secondaryLabel {
-  color: #111827;
+  color: #ffffff;
   font-weight: 600;
   font-size: 13.5px;
 }
- 
+
 .secondaryIcon {
   display: flex;
   align-items: center;
   justify-content: center;
 }
- 
+
 /* ---------------------------------------------------------- */
 /*  Stat pills                                                  */
 /* ---------------------------------------------------------- */
- 
+
+.statsDivider {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: #ffffff1a;
+  margin: 4px 0 20px;
+}
+
 .statsRow {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 24px;
 }
- 
-.statPill {
+
+.statItem {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 30px;
-  padding: 5px 14px;
-  border-radius: 9999px;
-  border: 1px solid #f3f4f6;
-  box-shadow: 0px 1px 2px 0px #0000000d;
+  gap: 8px;
   white-space: nowrap;
 }
- 
-.statDot {
-  width: 7px;
-  height: 7px;
+
+.statCheck {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
   border-radius: 9999px;
-  flex-shrink: 0;
+  background: #0e3637;
+  color: #2dd4bf;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
- 
+
 .statText {
-  color: #6b7280;
-  font-size: 12px;
+  color: #94a3b8;
+  font-size: 13px;
   font-weight: 500;
 }
- 
+
 /* ---------------------------------------------------------- */
 /*  Icon stack                                                  */
 /* ---------------------------------------------------------- */
- 
+
 .iconStack {
   display: flex;
   flex-direction: column;
@@ -193,27 +230,28 @@
   margin-top: clamp(120px, 12vw, 160px);
   transform-origin: center top;
 }
- 
+
 .iconCircle {
   width: 48px;
   height: 48px;
   border-radius: 9999px;
-  background: #dbeafe;
+  background: #1d283a;
+  border: 1px solid #ffffff14;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   transition: transform 0.2s ease;
 }
- 
+
 .iconCircle:hover {
   transform: scale(1.08);
 }
- 
+
 /* ---------------------------------------------------------- */
 /*  Scrolling image rows                                        */
 /* ---------------------------------------------------------- */
- 
+
 .imagesWrap {
   flex: 1;
   min-width: 240px;
@@ -239,12 +277,12 @@
     transparent 100%
   );
 }
- 
+
 /* Hidden on desktop — this is the mobile-only replacement, shown below 1024px */
 .mobileStrip {
   display: none;
 }
- 
+
 .imageColumn {
   height: 100%;
   overflow: hidden;
@@ -252,14 +290,14 @@
   align-items: flex-start;
   justify-content: center;
 }
- 
+
 .imageTrack {
   display: flex;
   flex-direction: column;
   gap: 24px;
   will-change: transform;
 }
- 
+
 .imageCard {
   position: relative;
   width: 200px;
@@ -268,7 +306,7 @@
   flex-shrink: 0;
   overflow: hidden;
 }
- 
+
 .imageCardOverlay {
   position: absolute;
   inset: 0;
@@ -278,14 +316,14 @@
     rgba(0, 0, 0, 0.35) 100%
   );
 }
- 
+
 .imageCardFooter {
   position: absolute;
   left: 12px;
   right: 12px;
   bottom: 12px;
 }
- 
+
 /* voice / help pill (light, blurred glass) */
 .pillBar {
   display: flex;
@@ -302,7 +340,7 @@
   gap: 6px;
   box-sizing: border-box;
 }
- 
+
 .pillBarPlaceholder {
   color: #ffffffcc;
   font-size: 11px;
@@ -311,7 +349,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
- 
+
 .pillBarText {
   color: #ffffff;
   font-size: 11px;
@@ -321,7 +359,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
- 
+
 .pillBarIcon {
   width: 26px;
   height: 26px;
@@ -332,7 +370,7 @@
   align-items: center;
   justify-content: center;
 }
- 
+
 /* "ask me a question" dark pill */
 .askBar {
   display: flex;
@@ -347,7 +385,7 @@
   gap: 8px;
   box-sizing: border-box;
 }
- 
+
 .askBarText {
   color: #ffffff;
   font-size: 12px;
@@ -356,7 +394,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
- 
+
 .askBarIcon {
   width: 30px;
   height: 30px;
@@ -368,11 +406,11 @@
   justify-content: center;
   flex-shrink: 0;
 }
- 
+
 /* ---------------------------------------------------------- */
 /*  Responsive                                                  */
 /* ---------------------------------------------------------- */
- 
+
 @media (max-width: 1280px) {
   .inner {
     padding: 0 60px;
@@ -382,7 +420,7 @@
     width: 520px;
   }
 }
- 
+
 @media (max-width: 1024px) {
   .inner {
     flex-direction: column;
@@ -436,7 +474,7 @@
     overflow: hidden;
   }
 }
- 
+
 @media (max-width: 560px) {
   .buttonsRow {
     flex-direction: column;
@@ -448,7 +486,7 @@
     width: 100%;
   }
 }
- 
+
 /* Small phones: trim the design down rather than cram it in */
 @media (max-width: 480px) {
   .inner {
@@ -474,12 +512,12 @@
   .statText {
     font-size: 11px;
   }
- 
+
   /* Icon stack adds visual flair but isn't essential content */
   .iconStack {
     display: none;
   }
- 
+
   .mobileCard {
     width: 120px;
     height: 154px;
@@ -500,4 +538,3 @@
     min-width: 22px;
   }
 }
- 

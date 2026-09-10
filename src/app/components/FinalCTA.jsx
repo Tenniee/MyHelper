@@ -1,5 +1,5 @@
 "use client";
- 
+
 import { motion } from "framer-motion";
 import { Globe, Video, ArrowRight, User } from "lucide-react";
 import styles from "./FinalCTA.module.css";
@@ -9,7 +9,7 @@ import SecondTypingOnKeyboard from '../../assets/Typing-on-keyboard.webp';
 import ThirdSupportAgent from '../../assets/Woman-laughing.webp';;
 import FourthBottomWomanWithHeadset from '../../assets/Woman-with-headset.webp';
 import FourthTopKeyboard from '../../assets/Keyboard.webp';
- 
+
 /**
  * Resolves a card's `gradient` field into a valid CSS `background` value,
  * whether it's a CSS gradient string, a plain image URL string, or a
@@ -30,17 +30,20 @@ function resolveCardBackground(source) {
   }
   return undefined;
 }
- 
+
 /* -------------------------------------------------------------------- */
 /*  Content                                                              */
 /* -------------------------------------------------------------------- */
- 
+
+// Line 1 ("Ready to Transform") stays white/default; lines 2 and 3
+// ("Your Support?" / "MyHelpr is here!") render fully in the brand
+// orange via the `accent` flag, applied per-line rather than per-word.
 const HEADING_LINES = [
-  { words: ["Ready", "to", "Transform"] },
-  { words: ["Your", "Support?"] },
-  { words: [{ text: "MyHelpr", brand: true }, "is", "here!"] },
+  { words: ["Ready", "to", "Transform"], accent: false },
+  { words: ["Your", "Support?"], accent: true },
+  { words: ["MyHelpr", "is", "here!"], accent: true },
 ];
- 
+
 // Placeholder gallery — swap `gradient` for real background-image urls.
 // gridColumn/gridRow follow the bento layout from the design directly.
 // The badge + image below it are one "stack" item so the badge can sit
@@ -52,16 +55,16 @@ const GALLERY = [
   { id: "g4a", type: "image", gradient: FourthTopKeyboard, gridColumn: "4", gridRow: "1" },
   { id: "g4b", type: "image", gradient: FourthBottomWomanWithHeadset, gridColumn: "4", gridRow: "2" },
 ];
- 
+
 /* -------------------------------------------------------------------- */
 /*  Variants                                                             */
 /* -------------------------------------------------------------------- */
- 
+
 const headingContainerVariants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.09 } },
 };
- 
+
 const wordVariants = {
   hidden: { opacity: 0, y: 20 },
   visible: {
@@ -70,7 +73,7 @@ const wordVariants = {
     transition: { duration: 0.35, ease: "easeOut" },
   },
 };
- 
+
 // Icons fade in while their rotation overshoots past 0 and springs back —
 // the "recoil" comes from spring physics rather than a hand-authored
 // keyframe list (more on this below the code).
@@ -85,7 +88,7 @@ const iconVariants = {
     },
   },
 };
- 
+
 const rightTextVariants = {
   hidden: { opacity: 0, y: 20 },
   visible: {
@@ -94,7 +97,7 @@ const rightTextVariants = {
     transition: { duration: 0.5, ease: "easeOut" },
   },
 };
- 
+
 // Button: grows past full size, dips smaller than final, then settles —
 // a spring with low damping produces exactly this overshoot/undershoot.
 const buttonVariants = {
@@ -108,12 +111,12 @@ const buttonVariants = {
     },
   },
 };
- 
+
 const galleryContainerVariants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.08 } },
 };
- 
+
 const galleryItemVariants = {
   hidden: { opacity: 0, y: 40 },
   visible: {
@@ -122,11 +125,11 @@ const galleryItemVariants = {
     transition: { duration: 0.5, ease: "easeOut" },
   },
 };
- 
+
 /* -------------------------------------------------------------------- */
 /*  Section                                                              */
 /* -------------------------------------------------------------------- */
- 
+
 export default function FinalCTA() {
   return (
     <section className={styles.section}>
@@ -142,26 +145,25 @@ export default function FinalCTA() {
               variants={headingContainerVariants}
             >
               {HEADING_LINES.map((line, lineIndex) => (
-                <span className={styles.headingLine} key={lineIndex}>
-                  {line.words.map((word, wordIndex) => {
-                    const isBrand = typeof word === "object" && word.brand;
-                    const text = isBrand ? word.text : word;
-                    return (
-                      <motion.span
-                        key={text + wordIndex}
-                        className={`${styles.word} ${
-                          isBrand ? styles.brandWord : ""
-                        }`}
-                        variants={wordVariants}
-                      >
-                        {text}
-                      </motion.span>
-                    );
-                  })}
+                <span
+                  className={`${styles.headingLine} ${
+                    line.accent ? styles.accentLine : ""
+                  }`}
+                  key={lineIndex}
+                >
+                  {line.words.map((word, wordIndex) => (
+                    <motion.span
+                      key={word + wordIndex}
+                      className={styles.word}
+                      variants={wordVariants}
+                    >
+                      {word}
+                    </motion.span>
+                  ))}
                 </span>
               ))}
             </motion.h2>
- 
+
             <div className={styles.iconStack}>
               <motion.span
                 className={styles.iconCircle}
@@ -170,7 +172,7 @@ export default function FinalCTA() {
                 viewport={{ once: true, amount: 0.8 }}
                 variants={iconVariants}
               >
-                <Globe size={18} color="#374151" strokeWidth={2} />
+                <Globe size={18} color="#ffffff" strokeWidth={2} />
               </motion.span>
               <motion.span
                 className={styles.iconCircle}
@@ -180,11 +182,11 @@ export default function FinalCTA() {
                 variants={iconVariants}
                 transition={{ delayChildren: 0.1 }}
               >
-                <Video size={18} color="#374151" strokeWidth={2} />
+                <Video size={18} color="#ffffff" strokeWidth={2} />
               </motion.span>
             </div>
           </div>
- 
+
           {/* ---------- Right: description + CTA ---------- */}
           <div className={styles.rightCol}>
             <motion.p
@@ -197,7 +199,7 @@ export default function FinalCTA() {
               Join thousands of businesses delivering exceptional customer
               experiences with MyHelpr.
             </motion.p>
- 
+
             <motion.a
               href="/register"
               className={styles.ctaButton}
@@ -213,7 +215,7 @@ export default function FinalCTA() {
             </motion.a>
           </div>
         </div>
- 
+
         {/* ---------- Image gallery ---------- */}
         <motion.div
           className={styles.gallery}
@@ -244,7 +246,7 @@ export default function FinalCTA() {
                 </motion.div>
               );
             }
- 
+
             return (
               <motion.div
                 key={item.id}
@@ -263,4 +265,3 @@ export default function FinalCTA() {
     </section>
   );
 }
- 

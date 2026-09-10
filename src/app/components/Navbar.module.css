@@ -10,22 +10,22 @@
   border-bottom: 1px solid transparent;
   transition: border-color 0.25s ease, background 0.25s ease, backdrop-filter 0.25s ease;
 }
- 
-/* At the very top: fully transparent so the hero's scrolling images show
-   through, with just the hairline border for separation. */
+
+/* At the very top: transparent over the dark hero, with a subtle light
+   hairline for separation. */
 .navbar.atTop {
-  border-bottom-color: #e5e7eb;
+  border-bottom-color: rgba(255, 255, 255, 0.08);
   background: transparent;
 }
- 
-/* Once scrolled past the hero: solid + blurred so nav stays legible over
-   whatever content is now underneath it. */
+
+/* Once scrolled past the hero: solid dark navy + blur so nav stays legible
+   over whatever content is now underneath it. */
 .navbar.scrolled {
   border-bottom-color: transparent;
-  background: #ffffffcc;
+  background: transparent;
   backdrop-filter: blur(10px);
 }
- 
+
 .inner {
   max-width: 1440px;
   height: 80px;
@@ -36,27 +36,27 @@
   align-items: center;
   column-gap: 16px;
 }
- 
+
 .logoGroup {
   justify-self: start;
 }
- 
+
 .pill {
   justify-self: center;
 }
- 
+
 .actions {
   justify-self: end;
 }
- 
+
 /* ---------- Logo ---------- */
- 
+
 .logoGroup {
   display: flex;
   align-items: center;
   gap: 10px;
 }
- 
+
 .logoMark {
   width: 32px;
   height: 32px;
@@ -71,26 +71,26 @@
   justify-content: center;
   transition: transform 0.2s ease;
 }
- 
+
 .logoGroup:hover .logoMark {
   transform: scale(1.08) rotate(-4deg);
 }
- 
+
 .logoText {
   font-size: 20px;
   line-height: 32px;
   font-weight: 700;
-  color: #111827;
+  color: #ffffff;
   font-family: var(--font-heading, inherit);
   transition: color 0.2s ease;
 }
- 
+
 .logoGroup:hover .logoText {
   color: #ff6b00;
 }
- 
+
 /* ---------- Pill nav ---------- */
- 
+
 .pill {
   display: flex;
   align-items: center;
@@ -98,14 +98,32 @@
   width: max-content;
   height: 34px;
   border-radius: 9999px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   padding: 6px 20px;
-  background: #ffffff80;
+  background: rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(6px);
-  box-shadow: 0px 1px 2px 0px #0000000d;
+  box-shadow: 0px 1px 2px 0px #00000026;
   transform-origin: center;
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
- 
+
+/* Once scrolled past the dark hero, the navbar is a transparent blur over
+   light content, so flip the pill to a light-on-white style so it stays
+   visible (border + shadow instead of relying on a dark backdrop). */
+.scrolled .pill {
+  border-color: #e5e7eb;
+  background: #ffffffcc;
+  box-shadow: 0px 1px 2px 0px #0000000d;
+}
+
+.scrolled .pillLink {
+  color: #4b5563;
+}
+
+.scrolled .pillLink:hover {
+  color: #111827;
+}
+
 .pillList {
   display: flex;
   align-items: center;
@@ -114,17 +132,17 @@
   margin: 0;
   padding: 0;
 }
- 
+
 .pillLink {
   position: relative;
-  color: #4b5563;
+  color: #cbd5e1;
   font-size: 15px;
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
   transition: color 0.2s ease;
 }
- 
+
 .pillLink::after {
   content: "";
   position: absolute;
@@ -135,17 +153,17 @@
   background: #ff6b00;
   transition: width 0.2s ease;
 }
- 
+
 .pillLink:hover {
-  color: #111827;
+  color: #ffffff;
 }
- 
+
 .pillLink:hover::after {
   width: 100%;
 }
- 
+
 /* ---------- Buttons ---------- */
- 
+
 .actions {
   display: flex;
   align-items: center;
@@ -154,13 +172,13 @@
   min-width: 289px;
   height: 44px;
 }
- 
+
 .signIn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 8px 16px;
-  color: #4b5563;
+  color: #cbd5e1;
   font-weight: 600;
   font-size: 15px;
   text-decoration: none;
@@ -168,12 +186,12 @@
   border-radius: 9999px;
   transition: color 0.2s ease, background 0.2s ease;
 }
- 
+
 .signIn:hover {
-  color: #111827;
-  background: #f3f4f6;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
 }
- 
+
 .cta {
   display: inline-flex;
   align-items: center;
@@ -188,15 +206,15 @@
   box-shadow: 0px 1px 2px 0px #0000000d;
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
- 
+
 .cta:hover {
   transform: translateY(-1px) scale(1.03);
   background: #e85f00;
   box-shadow: 0px 4px 10px 0px #ff6b0033;
 }
- 
+
 /* ---------- Hamburger (mobile only) ---------- */
- 
+
 .hamburger {
   display: none;
   align-items: center;
@@ -206,34 +224,34 @@
   border: none;
   border-radius: 9999px;
   background: transparent;
-  color: #111827;
+  color: #ffffff;
   cursor: pointer;
   transition: background 0.2s ease;
 }
- 
+
 .hamburger:hover {
-  background: #f3f4f6;
+  background: rgba(255, 255, 255, 0.08);
 }
- 
+
 .hamburgerIcon {
   display: flex;
   align-items: center;
   justify-content: center;
 }
- 
+
 /* ---------- Mobile dropdown ---------- */
- 
+
 .mobileMenu {
   position: absolute;
   top: 100%;
   left: 0;
   right: 0;
   overflow: hidden;
-  background: #ffffff;
-  border-bottom: 1px solid #e5e7eb;
-  box-shadow: 0px 12px 24px 0px #00000014;
+  background: #0d1326;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0px 12px 24px 0px #00000040;
 }
- 
+
 .mobileLinkList {
   list-style: none;
   margin: 0;
@@ -242,50 +260,50 @@
   flex-direction: column;
   gap: 2px;
 }
- 
+
 .mobileLink {
   display: block;
   padding: 12px 10px;
   border-radius: 10px;
-  color: #374151;
+  color: #cbd5e1;
   font-size: 15px;
   font-weight: 500;
   text-decoration: none;
   transition: background 0.15s ease, color 0.15s ease;
 }
- 
+
 .mobileLink:hover {
-  background: #f9fafb;
-  color: #111827;
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
 }
- 
+
 .mobileActions {
   display: flex;
   flex-direction: column;
   gap: 10px;
   padding: 16px 24px 24px;
   margin-top: 4px;
-  border-top: 1px solid #f3f4f6;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
- 
+
 .mobileSignIn {
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 12px;
   border-radius: 9999px;
-  border: 1px solid #e5e7eb;
-  color: #374151;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #cbd5e1;
   font-weight: 600;
   font-size: 14.5px;
   text-decoration: none;
   transition: background 0.2s ease;
 }
- 
+
 .mobileSignIn:hover {
-  background: #f9fafb;
+  background: rgba(255, 255, 255, 0.08);
 }
- 
+
 .mobileCta {
   display: flex;
   align-items: center;
@@ -300,14 +318,14 @@
   box-shadow: 0px 4px 12px 0px #ff6b0033;
   transition: transform 0.2s ease, background 0.2s ease;
 }
- 
+
 .mobileCta:hover {
   transform: translateY(-1px);
   background: #e85f00;
 }
- 
+
 /* ---------- Responsive ---------- */
- 
+
 @media (max-width: 1100px) {
   .inner {
     display: flex;
@@ -328,7 +346,7 @@
     gap: 12px;
   }
 }
- 
+
 @media (max-width: 640px) {
   .inner {
     padding: 0 16px;
@@ -337,7 +355,7 @@
     font-size: 17px;
   }
 }
- 
+
 @media (max-width: 400px) {
   .navbar {
     height: 68px;
@@ -358,4 +376,3 @@
     font-size: 13px;
   }
 }
- 

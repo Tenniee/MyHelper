@@ -1,21 +1,21 @@
 .section {
   width: 100%;
   overflow-x: hidden;
-  background: #ffffff;
+  background: #0d1326;
   padding: 96px 0;
 }
- 
+
 .inner {
   max-width: 1440px;
   margin: 0 auto;
   padding: 0 clamp(20px, 6vw, 120px);
   box-sizing: border-box;
 }
- 
+
 /* ---------------------------------------------------------- */
 /*  Card                                                        */
 /* ---------------------------------------------------------- */
- 
+
 .card {
   position: relative;
   width: 100%;
@@ -25,11 +25,12 @@
   overflow: hidden;
   border-radius: 24px;
   padding: clamp(28px, 6vw, 80px);
-  /* Very low-opacity tint so the blurred blobs still show through,
-     rather than the solid #F8FAFC Figma lists (which would hide them) */
-  background: rgba(248, 250, 252, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  /* Slightly lighter than the section so the card still reads as a
+     distinct surface, with blurred blobs showing through. */
+  background: rgba(255, 255, 255, 0.03);
 }
- 
+
 .blob {
   position: absolute;
   width: 384px;
@@ -39,41 +40,44 @@
   z-index: 0;
   pointer-events: none;
 }
- 
+
 .blobTopRight {
   top: -140px;
   right: -140px;
-  background: #ffedd5;
+  background: #ff6b0026;
 }
- 
+
 .blobBottomLeft {
   bottom: -140px;
   left: -140px;
-  background: #dbeafe;
+  background: #3b82f626;
 }
- 
+
 .content {
   position: relative;
   z-index: 1;
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   flex-wrap: wrap;
   gap: 48px;
   width: 100%;
   max-width: 100%;
 }
- 
+
 /* ---------------------------------------------------------- */
-/*  Left: heading                                               */
+/*  Left: heading + badge                                       */
 /* ---------------------------------------------------------- */
- 
+
 .textCol {
   flex: 1 1 0;
   min-width: 0;
   display: flex;
+  flex-direction: column;
   align-items: flex-start;
+  justify-content: center;
+  gap: 28px;
 }
- 
+
 .heading {
   margin: 0;
   display: flex;
@@ -84,51 +88,94 @@
   font-size: 48px;
   line-height: 48px;
   letter-spacing: -1.2px;
-  color: #0f172a;
+  color: #ffffff;
 }
- 
+
 .headingLine {
   display: inline-block;
 }
- 
+
 .brand {
   color: #ff6b00;
 }
- 
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.badgeIcon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  background: rgba(255, 107, 0, 0.15);
+  color: #ff9d4d;
+}
+
+.badgeText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.badgeTitle {
+  margin: 0;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.badgeSubtitle {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
 /* ---------------------------------------------------------- */
 /*  Right: description + CTA                                    */
 /* ---------------------------------------------------------- */
- 
+
 .rightCol {
   position: relative;
   flex: 1 1 0;
   min-width: 0;
   padding-left: 48px;
+  display: flex;
+  align-items: center;
 }
- 
+
 .divider {
   position: absolute;
   top: 0;
   left: 0;
   bottom: 0;
   width: 1px;
-  background: #e2e8f0;
+  background: rgba(255, 255, 255, 0.12);
   transform-origin: top;
 }
- 
+
 .rightInner {
   display: flex;
   flex-direction: column;
   gap: 32px;
 }
- 
+
 .paragraph {
   margin: 0;
-  color: #475569;
+  color: #cbd5e1;
   font-size: 17px;
   line-height: 1.6;
 }
- 
+
 .ctaButton {
   display: inline-flex;
   align-self: flex-start;
@@ -139,7 +186,7 @@
   box-sizing: border-box;
   padding: 16px 32px;
   border-radius: 9999px;
-  background: #0f172a;
+  background: #ff6b00;
   color: #ffffff;
   font-weight: 600;
   font-size: 16px;
@@ -147,37 +194,37 @@
   white-space: nowrap;
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
- 
+
 .ctaButtonLabel {
   min-width: 0;
   white-space: normal;
   text-align: center;
 }
- 
+
 .ctaButtonIcon {
   flex-shrink: 0;
 }
- 
+
 .ctaButton:hover {
   transform: translateY(-2px) scale(1.03);
-  background: #1e293b;
-  box-shadow: 0px 10px 24px 0px #0f172a40;
+  background: #e85f00;
+  box-shadow: 0px 10px 24px 0px #ff6b0040;
 }
- 
+
 .ctaButton:active {
   transform: translateY(0) scale(0.98);
 }
- 
+
 /* ---------------------------------------------------------- */
 /*  Responsive                                                  */
 /* ---------------------------------------------------------- */
- 
+
 @media (max-width: 1280px) {
   .card {
     padding: clamp(28px, 6vw, 64px);
   }
 }
- 
+
 @media (max-width: 1024px) {
   .content {
     flex-direction: column;
@@ -201,7 +248,7 @@
     line-height: 42px;
   }
 }
- 
+
 @media (max-width: 640px) {
   .section {
     padding: 64px 0;
@@ -230,6 +277,9 @@
   .paragraph {
     font-size: 15px;
   }
+  .badge {
+    gap: 12px;
+  }
   .ctaButton {
     width: 100%;
     max-width: 100%;
@@ -241,4 +291,3 @@
     padding: 14px 20px;
   }
 }
- 

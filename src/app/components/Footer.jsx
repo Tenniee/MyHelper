@@ -10,13 +10,19 @@ import styles from "./Footer.module.css";
  
 const LOGO_TEXT = "MyHelpr";
  
-const COLUMNS = [
-  { title: "PRODUCT", links: ["Features", "Security", "API"] },
-  { title: "COMPANY", links: ["About", "Careers", "Blog"] },
-  { title: "SUPPORT", links: ["Contact", "Help Center"] },
-  { title: "LEGAL", links: ["Privacy", "Terms"] },
-];
+//const COLUMNS = [
+//  { title: "PRODUCT", links: ["Features", "Security", "API"] },
+//  { title: "COMPANY", links: ["About", "Careers", "Blog"] },
+//  { title: "SUPPORT", links: ["Contact", "Help Center"] },
+//  { title: "LEGAL", links: ["Privacy", "Terms"] },
+//];
  
+
+const COLUMNS = [
+  { title: "PRODUCT", links: ["Features"] },
+];
+
+
 const YEAR = new Date().getFullYear();
  
 /* -------------------------------------------------------------------- */
